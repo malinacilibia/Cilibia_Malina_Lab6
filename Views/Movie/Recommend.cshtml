@@ -1,0 +1,66 @@
+﻿@model Cilibia_Malina_Lab6.Models.MovieRatingData
+@{
+    ViewData["Title"] = "Recomandare Film";
+}
+
+<div class="container mt-5">
+    <h2>Sistem de recomandare filme</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-4">
+            <form method="get" asp-action="Recommend">
+                <div class="form-group mb-3">
+                    <label class="control-label">ID utilizator</label>
+                    <input type="number" name="userid" value="@Model?.userId" class="form-control" required />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label class="control-label">ID film</label>
+                    <input type="number" name="movieid" value="@Model?.movieId" class="form-control" required />
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Verifica</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <hr />
+
+    @if (ViewBag.Score != null)
+    {
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        Rezultatul predictiei
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title">Scor estimat: @ViewBag.Score</h4>
+
+                        @if (ViewBag.Score > 3.5)
+                        {
+                            <div>
+                                <strong>Film recomandat</strong> <br />
+                            </div>
+                        }
+                        else
+                        {
+                            <div>
+                                <strong>Film nerecomandat</strong> <br />
+                                Scorul este mai mic de 3.5.
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+</div>
